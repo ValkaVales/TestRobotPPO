@@ -111,6 +111,90 @@ namespace
   // facing away from it read differently - which is the whole point of having it.
   const Vector3 LIGHT_DIR( 0.45, 0.35, -0.82 );
 
+  // The whole training history of the return, squeezed into a fixed number of columns - nothing ever scrolls out.
+  //
+  // Every training episode first goes through a moving average of the last SMOOTH_EPISODES episodes (all robots together), so even
+  // the first minutes are a readable line, not the raw spikes of the curve next to it. The smoothed values are kept in BUCKETS
+  // equal buckets: when they run out, neighbours merge in pairs and every bucket covers twice as many episodes.
+  // Memory and drawing cost stay constant however long the training runs.
+  class ReturnHistory
+  {
+  public:
+    enum { BUCKETS = 256, SMOOTH_EPISODES = 100 };
+
+  private:
+    double sum  [BUCKETS];
+    int    count[BUCKETS];
+    int    used       = 0;
+    int    per_bucket = 1;
+
+    Real   window[SMOOTH_EPISODES];
+    int    window_fill = 0;
+    int    window_pos  = 0;
+    double window_sum  = 0.0;
+
+    long long episodes      = 0;
+    Real      last_smoothed = REAL_ZERO;
+
+  public:
+    void clear()
+    {
+      used = 0;
+      per_bucket = 1;
+      window_fill = window_pos = 0;
+      window_sum = 0.0;
+      episodes = 0;
+      last_smoothed = REAL_ZERO;
+    }
+
+    void add( Real episode_return )
+    {
+      if ( window_fill < SMOOTH_EPISODES )
+        ++window_fill;
+      else
+        window_sum -= window[window_pos];
+
+      window[window_pos] = episode_return;
+      window_sum += episode_return;
+      window_pos = ( window_pos + 1 ) % SMOOTH_EPISODES;
+
+      last_smoothed = (Real)( window_sum / window_fill );
+
+      if ( used == 0 || count[used - 1] >= per_bucket )
+      {
+        if ( used == BUCKETS )
+        {
+          // all buckets are full and equal: merge neighbours, the last one comes out full as well
+          for ( int i = 0; i < BUCKETS / 2; ++i )
+          {
+            sum  [i] = sum  [2 * i] + sum  [2 * i + 1];
+            count[i] = count[2 * i] + count[2 * i + 1];
+          }
+
+          used = BUCKETS / 2;
+          per_bucket *= 2;
+        }
+
+        sum  [used] = 0.0;
+        count[used] = 0;
+        ++used;
+      }
+
+      sum  [used - 1] += last_smoothed;
+      count[used - 1] += 1;
+
+      ++episodes;
+    }
+
+    int       size()                const { return used; }
+    Real      valueAt( int i )      const { return (Real)( sum[i] / count[i] ); }
+    long long episodesCount()       const { return episodes; }
+    int       episodesPerBucket()   const { return per_bucket; }
+    Real      current()             const { return last_smoothed; }
+  };
+
+  ReturnHistory g_history; // TRAIN episodes only: WATCH episodes are a different (deterministic) policy
+
   std::vector<Real> g_return_curve; // total return of every finished episode - of ALL robots in TRAIN
   Real g_cur_return = REAL_ZERO;    // WATCH only; in TRAIN the trainer keeps it per robot
 
@@ -148,6 +232,12 @@ static void addToReturnCurve( Real value )
     g_return_curve.erase( g_return_curve.begin() );
 }
 
+static void addTrainingEpisode( Real value )
+{
+  addToReturnCurve( value );
+  g_history.add( value );
+}
+
 // Restarts the episode of whichever environment is on screen, so a change to the terrain or the
 // difficulty is visible NOW instead of whenever the current episode happens to end. With 60-second
 // episodes that wait is about 40 seconds of wall clock, which reads as "nothing happened".
@@ -172,10 +262,19 @@ static void restartActiveEpisode( bool all_robots )
 static RobotDogEnvConfig makeEnvConfig()
 {
   RobotDogEnvConfig cfg;
-  // The viewer runs at the library's own solver defaults and a 2 ms step: here the picture is the
-  // product, and at 1.9x real time there is nothing to buy with a cheaper solver.
+  // Two different "steps":
+  //   physics_dt                 - one PHYSICS step: 5 ms, 200 of them per simulated second;
+  //   physics_steps_per_control  - how many physics steps one POLICY decision spans. 4 -> the policy acts every 20 ms, 50 times per second.
+  //
+  // Everything PPO counts is in decisions: gamma = 0.99 looks about 1 / (1 - gamma) = 100 decisions ahead - 2 s at 50 Hz, but only 0.5 s
+  // at one decision per physics step, too short to see a fall coming. Measured on MIXED 0.4, deterministic policy, 12 episodes:
+  //   bare gait               12 of 12 fell, 23 s on average
+  //   1 step,  3.4 robot-h    12 of 12 fell, 25 s
+  //   4 steps, 5.2 robot-h     9 of 12 fell, 36 s
+  //
+  // Side effects of 4: an episode is 3000 decisions instead of 12000, and the return of a full episode is ~4x smaller.
   cfg.physics_dt                  = (Real)0.005;
-  cfg.physics_steps_per_control   = 1;
+  cfg.physics_steps_per_control   = 4;
 
   cfg.solver_type                 = g_solver_type;
   cfg.solver_substeps             = g_substeps;
@@ -224,9 +323,10 @@ static void buildAll()
   ppo.rollout_steps       = STEPS_PER_ROBOT * g_robots; // the TOTAL, split between the robots
   ppo.epochs              = 5;
   ppo.minibatch_size      = std::max( 64, ppo.rollout_steps / MINIBATCHES_PER_EPOCH );
-  ppo.learning_rate       = (Real)1e-4;
+  ppo.learning_rate       = (Real)1e-4; // only the starting value: the rate adapts after every update (desired_kl)
+  ppo.desired_kl          = (Real)0.01;
+  ppo.target_kl           = (Real)0.03; // the early stop stays as a safety net, above desired_kl
   ppo.entropy_coeff       = REAL_ZERO;
-  ppo.target_kl           = (Real)0.02;
   ppo.normalize_advantage = true;
 
   g_trainer.reset( new ParallelPpoTrainer( env_ptrs, *g_net, ppo, PolicyKind::CONTINUOUS ) );
@@ -238,6 +338,7 @@ static void buildAll()
   g_watch_env->reset( g_watch_obs.data() );
 
   g_return_curve.clear();
+  g_history.clear(); // a fresh network - a fresh history
   g_cur_return = REAL_ZERO;
 }
 
@@ -254,7 +355,7 @@ static void trainSteps( int steps )
   g_trainer->takeFinishedEpisodes( finished );
 
   for ( Real r : finished )
-    addToReturnCurve( r );
+    addTrainingEpisode( r );
   }
 
 static void watchStep()
@@ -430,6 +531,61 @@ static void drawRewardBars()
   gl::printHUD( x0, y0 + (Real)n * line + 8, buf );
 }
 
+static void drawReturnHistory()
+{
+  const Real x0 = (Real)16 + (Real)360 + (Real)20; // right of the last-400 curve
+  const Real y0 = (Real)WINDOW_H - (Real)150;
+  const Real w  = (Real)520;
+  const Real h  = (Real)120;
+
+  gl::fillRectHUD( x0, y0, x0 + w, y0 + h, 0x20252c );
+  gl::drawRectHUD( x0, y0, x0 + w, y0 + h, COL_PANEL );
+
+  char buf[160];
+
+  gl::setColor( COL_DIM );
+  snprintf( buf, sizeof( buf ), "whole training: mean of the last %d episodes   |   %lld episodes, %d per column",
+            (int)ReturnHistory::SMOOTH_EPISODES, g_history.episodesCount(), g_history.episodesPerBucket() );
+  gl::printHUD( x0 + 6, y0 - 6, buf, gl::Font::Helvetica12 );
+
+  const int n = g_history.size();
+
+  if ( n < 2 )
+    return;
+
+  Real lo = g_history.valueAt( 0 );
+  Real hi = lo;
+
+  for ( int i = 1; i < n; ++i )
+  {
+    lo = std::fmin( lo, g_history.valueAt( i ) );
+    hi = std::fmax( hi, g_history.valueAt( i ) );
+  }
+
+  if ( hi - lo < (Real)1e-6 )
+    hi = lo + REAL_ONE;
+
+  snprintf( buf, sizeof( buf ), "%.0f", (double)hi );
+  gl::printHUD( x0 + w - 44, y0 + 12, buf, gl::Font::Helvetica12 );
+  snprintf( buf, sizeof( buf ), "%.0f", (double)lo );
+  gl::printHUD( x0 + w - 44, y0 + h - 4, buf, gl::Font::Helvetica12 );
+
+  snprintf( buf, sizeof( buf ), "now %.0f", (double)g_history.current() );
+  gl::setColor( COL_ACCENT );
+  gl::printHUD( x0 + 6, y0 + 14, buf, gl::Font::Helvetica12 );
+
+  // the whole history always spans the full width
+  const Real dx = w / (Real)( n - 1 );
+
+  gl::HUDLineStrip strip( COL_ACCENT );
+
+  for ( int i = 0; i < n; ++i )
+  {
+    const Real v = ( g_history.valueAt( i ) - lo ) / ( hi - lo );
+    strip.add( x0 + (Real)i * dx, y0 + h - v * h );
+  }
+}
+
 static void drawReturnCurve()
 {
   const Real x0 = (Real)16;
@@ -441,7 +597,7 @@ static void drawReturnCurve()
   gl::drawRectHUD( x0, y0, x0 + w, y0 + h, COL_PANEL );
 
   gl::setColor( COL_DIM );
-  gl::printHUD( x0 + 6, y0 - 6, "episode return", gl::Font::Helvetica12 );
+  gl::printHUD( x0 + 6, y0 - 6, "episode return (last 400)", gl::Font::Helvetica12 );
 
   if ( g_return_curve.size() < 2 )
     return;
@@ -460,7 +616,7 @@ static void drawReturnCurve()
 
   char buf[32];
   snprintf( buf, sizeof( buf ), "%.0f", (double)hi );
-  gl::printHUD( x0 + w - 44, y0 - 12, buf, gl::Font::Helvetica12 );
+  gl::printHUD( x0 + w - 44, y0 - 4, buf, gl::Font::Helvetica12 );
   snprintf( buf, sizeof( buf ), "%.0f", (double)lo );
   gl::printHUD( x0 + w - 44, y0 + h - 4, buf, gl::Font::Helvetica12 );
 
@@ -584,9 +740,10 @@ static void drawHud()
   }
 
   gl::setColor( COL_DIM );
-  snprintf( buf, sizeof( buf ), "ent %6.2f   kl %7.4f   clip %4.2f   |grad| %6.3f   mean len %6.1f",
+  snprintf( buf, sizeof( buf ), "ent %6.2f   kl %7.4f   clip %4.2f   |grad| %6.3f   mean len %6.1f   lr %.1e",
             (double)st.entropy, (double)st.approx_kl, (double)st.clip_fraction,
-            (double)st.grad_norm, (double)st.mean_episode_length );
+            (double)st.grad_norm, (double)st.mean_episode_length,
+            (double)( g_trainer->updatesDone() > 0 ? st.learning_rate : g_trainer->opt().learningRate() ) );
   gl::printHUD( x, y, buf ); y += line;
 
   // help
@@ -615,6 +772,7 @@ static void drawHud()
 
   drawRewardBars();
   drawReturnCurve();
+  drawReturnHistory();
 
   if ( g_message[0] && gl::timeMs() < g_message_until_ms )
   {
@@ -862,7 +1020,7 @@ namespace
 
       g_trainer->takeFinishedEpisodes( finished );
       for ( Real r : finished )
-        addToReturnCurve( r );
+        addTrainingEpisode( r );
       finished.clear();
     }
 
