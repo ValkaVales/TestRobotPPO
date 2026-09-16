@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClInclude Include="src\cartpole_env.h" />
+    <ClInclude Include="src\cartpole_rl_env.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_platform.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\gait_generator.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_kinematics.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_transmission.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_config.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\simple_jump.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.h">
+      <Filter>external\rl</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.h">
+      <Filter>external\platform</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.h">
+      <Filter>external\platform</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.h">
+      <Filter>external\platform</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\terrain_estimator.h">
+      <Filter>external</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_kinematics.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_config.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg_goalpoints.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\simple_jump.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.cpp">
+      <Filter>external\rl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\dog_platform_pc.cpp">
+      <Filter>external\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.cpp">
+      <Filter>external\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.cpp">
+      <Filter>external\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_leg_ex.cpp">
+      <Filter>external\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.cpp">
+      <Filter>external\platform</Filter>
+    </ClCompile>
+    <ClCompile Include="src\dog_visual.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\terrain_estimator.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_slope.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_touchdown.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="external">
+      <UniqueIdentifier>{004028d0-7d69-4ea2-adc0-41168642e1a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="external\rl">
+      <UniqueIdentifier>{18602f68-7bba-44c1-8c57-8325a0c584b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="external\platform">
+      <UniqueIdentifier>{518f0f21-43a0-40ea-8709-ed0f0d3259e9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{91677ce0-96f2-4b51-a408-b65f4c8cd308}</ProjectGuid>
+    <RootNamespace>TestRobotPPO</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>src;D:\VS\ZygoCore\src;D:\VS\ZygoGL\src;D:\VS\PhysRigidBody\src</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>./lib</AdditionalLibraryDirectories>
+      <AdditionalDependencies>zygocore.lib;zygogl.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>src;D:\VS\ZygoCore\src;D:\VS\ZygoGL\src;D:\VS\PhysRigidBody\src</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>./lib_release</AdditionalLibraryDirectories>
+      <AdditionalDependencies>zygocore.lib;zygogl.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_platform.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\gait_generator.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_kinematics.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_transmission.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_config.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\simple_jump.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\terrain_estimator.h" />
+    <ClInclude Include="src\cartpole_env.h" />
+    <ClInclude Include="src\cartpole_rl_env.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_slope.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_touchdown.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_kinematics.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\dog_platform_pc.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_leg_ex.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_config.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg_goalpoints.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\simple_jump.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\terrain_estimator.cpp" />
+    <ClCompile Include="src\dog_visual.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
