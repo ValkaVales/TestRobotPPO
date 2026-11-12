@@ -62,7 +62,7 @@ namespace
   const Real TERRAIN_DRAW_RADIUS_M = (Real)4.0;
 
   const uint COL_TEXT     = 0xd8dee9;
-  const uint COL_DIM      = 0xd0daf6;//0x808a96;
+  const uint COL_DIM      = 0xd0daf6;
   const uint COL_ACCENT   = 0xe5c07b;
   const uint COL_GOOD     = 0x7bd88f;
   const uint COL_BAD      = 0xe06c75;
@@ -377,6 +377,9 @@ static void watchStep()
 
   if ( sr.isDone() )
   {
+    if ( sr.terminated && g_watch_env->info().termination_reason )
+      setMessage( g_watch_env->info().termination_reason );
+
     addToReturnCurve( g_cur_return );
     g_cur_return = REAL_ZERO;
 
@@ -714,8 +717,10 @@ static void drawHud()
             (double)info.lateral_velocity, (double)info.yaw_rate );
   gl::printHUD( x, y, buf ); y += line;
 
-  snprintf( buf, sizeof( buf ), "body height    %.3f m    tilt cos %.3f",
-            (double)info.body_height, (double)info.tilt_cos );
+  snprintf( buf, sizeof( buf ), "body height    %.3f m    tilt cos %.3f    clearance %.3f m    ground tilt %.0f deg    last fall: %s",
+            (double)info.body_height, (double)info.tilt_cos, (double)info.trunk_clearance,
+            std::acos( std::fmin( 1.0, std::fmax( -1.0, (double)info.ground_tilt_cos ) ) ) * 57.2958,
+            env.lastTerminationReason() ? env.lastTerminationReason() : "-" );
   gl::printHUD( x, y, buf ); y += line;
 
   snprintf( buf, sizeof( buf ), "distance       %.2f m    contacts %d   torque^2 %.1f",
@@ -739,6 +744,19 @@ static void drawHud()
     gl::printHUD( x, y, buf ); y += line + 4;
   }
 
+  // What the policy does with the stance width (action 12): the command, and the width each leg actually has -
+  // a leg on the ground keeps the width it landed with, so the four numbers lag the command by up to one gait period.
+  {
+    GaitGenerator const& gg = env.robot().controller().gaitGenerator();
+
+    gl::setColor( COL_TEXT );
+    snprintf( buf, sizeof( buf ), "stance width  %+4.0f mm per side   (legs FL %+3.0f  FR %+3.0f  RL %+3.0f  RR %+3.0f)",
+              (double)( gg.stanceWidthOffset() * 1000 ),
+              (double)( gg.legStanceWidthOffset( DogLegId::FrontLeft  ) * 1000 ), (double)( gg.legStanceWidthOffset( DogLegId::FrontRight ) * 1000 ),
+              (double)( gg.legStanceWidthOffset( DogLegId::RearLeft   ) * 1000 ), (double)( gg.legStanceWidthOffset( DogLegId::RearRight  ) * 1000 ) );
+    gl::printHUD( x, y, buf ); y += line;
+  }
+
   gl::setColor( COL_DIM );
   snprintf( buf, sizeof( buf ), "ent %6.2f   kl %7.4f   clip %4.2f   |grad| %6.3f   mean len %6.1f   lr %.1e",
             (double)st.entropy, (double)st.approx_kl, (double)st.clip_fraction,
@@ -754,7 +772,7 @@ static void drawHud()
       "Space pause    S step      + / - speed"
     , "E  train / watch           B  policy on/off"
     , "G  next gait               D / Shift+D  difficulty"
-    , "R  restart episode         F  fast 5 updates"
+    , "R  restart episode         F  fast 500 updates"
     , "V / L  save / load         C  follow camera"
     , "T  next terrain           W  wireframe"
     , "1  lighting   N  next robot   Esc  exit"
@@ -1014,7 +1032,7 @@ namespace
   {
     std::vector<Real> finished;
 
-    for ( int i = 0; i < 1000; ++i )
+    for ( int i = 0; i < 500; ++i )
     {
       g_trainer->runIteration();
 
@@ -1024,7 +1042,7 @@ namespace
       finished.clear();
     }
 
-    setMessage( "fast-forwarded 1000 PPO updates" );
+    setMessage( "fast-forwarded 500 PPO updates" );
   }
 
   void onSave() { setMessage( g_net->saveToFile( POLICY_FILE ) ? "policy saved" : "SAVE FAILED" ); }
