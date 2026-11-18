@@ -42,6 +42,24 @@
     <ClInclude Include="..\..\PhysRigidBody\src\robots\terrain_estimator.h">
       <Filter>external</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_consts.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_calibration.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_group.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\slow_squat.h">
+      <Filter>external</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\straight_legs.h">
+      <Filter>external</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator.cpp">
@@ -77,9 +95,6 @@
     <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.cpp">
       <Filter>external\platform</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_leg_ex.cpp">
-      <Filter>external\platform</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.cpp">
       <Filter>external\platform</Filter>
     </ClCompile>
@@ -91,6 +106,21 @@
       <Filter>external</Filter>
     </ClCompile>
     <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_touchdown.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\dog_consts.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_calibration.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\slow_squat.cpp">
+      <Filter>external</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\straight_legs.cpp">
       <Filter>external</Filter>
     </ClCompile>
   </ItemGroup>

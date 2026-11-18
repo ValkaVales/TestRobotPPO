@@ -131,8 +131,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_consts.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_platform.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\gait_generator.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_group.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_calibration.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_kinematics.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_transmission.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.h" />
@@ -143,19 +147,23 @@
     <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_config.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\simple_jump.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\slow_squat.h" />
+    <ClInclude Include="..\..\PhysRigidBody\src\robots\straight_legs.h" />
     <ClInclude Include="..\..\PhysRigidBody\src\robots\terrain_estimator.h" />
     <ClInclude Include="src\cartpole_env.h" />
     <ClInclude Include="src\cartpole_rl_env.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\dog_consts.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_slope.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_touchdown.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_calibration.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_kinematics.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\dog_platform_pc.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_leg_ex.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog.cpp" />
@@ -163,6 +171,8 @@
     <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg_goalpoints.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\simple_jump.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\slow_squat.cpp" />
+    <ClCompile Include="..\..\PhysRigidBody\src\robots\straight_legs.cpp" />
     <ClCompile Include="..\..\PhysRigidBody\src\robots\terrain_estimator.cpp" />
     <ClCompile Include="src\dog_visual.cpp" />
   </ItemGroup>
