@@ -4,6 +4,10 @@ Reinforcement learning for my robot dog, in simulation. PPO from [ZygoCore](http
 
 On screen at once: what the robot is doing on the terrain, and a bar for every term of the shaped reward — when a policy learns something stupid, it is almost always one reward term quietly dominating, and a bar shows that faster than a log.
 
+## Video
+
+[![PPO training of the robot dog](https://img.youtube.com/vi/YWU7nsmcQC0/hqdefault.jpg)](https://www.youtube.com/watch?v=YWU7nsmcQC0)
+
 ## Modes
 
 - **TRAIN** — PPO runs on N robots at once, one thread each. The robot on screen is one of them, and it wobbles on purpose: the policy is sampling.
