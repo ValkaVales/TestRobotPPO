@@ -3,124 +3,124 @@
   <ItemGroup>
     <ClInclude Include="src\cartpole_env.h" />
     <ClInclude Include="src\cartpole_rl_env.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_platform.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\dog_platform.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\gait_generator.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\gait_generator.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_kinematics.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\leg_kinematics.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_transmission.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\leg_transmission.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\robot_dog.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_config.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\robot_dog_config.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\robot_dog_leg.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\simple_jump.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\simple_jump.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\rl\robot_dog_env.h">
       <Filter>external\rl</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\platform\leg_actuators_sim.h">
       <Filter>external\platform</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\platform\motor_joint_controller.h">
       <Filter>external\platform</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\platform\robot_dog_sim.h">
       <Filter>external\platform</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\terrain_estimator.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\terrain_estimator.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_consts.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\dog_consts.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_calibration.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\leg_calibration.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_group.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\legs_group.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\legs_joint_ramp.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\slow_squat.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\slow_squat.h">
       <Filter>external</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\straight_legs.h">
+    <ClInclude Include="..\RoboDog_Sim\src\robots\straight_legs.h">
       <Filter>external</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\gait_generator.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_kinematics.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\leg_kinematics.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_config.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog_config.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog_leg.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg_goalpoints.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog_leg_goalpoints.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\simple_jump.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\simple_jump.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\rl\robot_dog_env.cpp">
       <Filter>external\rl</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\dog_platform_pc.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\dog_platform_pc.cpp">
       <Filter>external\platform</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\leg_actuators_sim.cpp">
       <Filter>external\platform</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\motor_joint_controller.cpp">
       <Filter>external\platform</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\robot_dog_sim.cpp">
       <Filter>external\platform</Filter>
     </ClCompile>
     <ClCompile Include="src\dog_visual.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\terrain_estimator.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\terrain_estimator.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_slope.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\gait_generator_slope.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_touchdown.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\gait_generator_touchdown.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\dog_consts.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\dog_consts.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_calibration.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\leg_calibration.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\legs_joint_ramp.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\slow_squat.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\slow_squat.cpp">
       <Filter>external</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\straight_legs.cpp">
+    <ClCompile Include="..\RoboDog_Sim\src\robots\straight_legs.cpp">
       <Filter>external</Filter>
     </ClCompile>
   </ItemGroup>

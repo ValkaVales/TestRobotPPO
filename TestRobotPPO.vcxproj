@@ -102,15 +102,19 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>src;D:\VS\ZygoCore\src;D:\VS\ZygoGL\src;D:\VS\PhysRigidBody\src</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>src;..\ZygoCore\src;..\ZygoGL\src;..\RoboDog_Sim\src</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>./lib</AdditionalLibraryDirectories>
-      <AdditionalDependencies>zygocore.lib;zygogl.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\ZygoGL\src\thirdparty\freeglut</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>copy /y "$(ProjectDir)..\ZygoGL\src\thirdparty\freeglut\freeglut.dll" "$(OutDir)freeglut.dll"</Command>
+      <Message>Copy freeglut.dll next to the executable</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
@@ -120,61 +124,73 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>src;D:\VS\ZygoCore\src;D:\VS\ZygoGL\src;D:\VS\PhysRigidBody\src</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>src;..\ZygoCore\src;..\ZygoGL\src;..\RoboDog_Sim\src</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>./lib_release</AdditionalLibraryDirectories>
-      <AdditionalDependencies>zygocore.lib;zygogl.lib;$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>..\ZygoGL\src\thirdparty\freeglut</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>copy /y "$(ProjectDir)..\ZygoGL\src\thirdparty\freeglut\freeglut.dll" "$(OutDir)freeglut.dll"</Command>
+      <Message>Copy freeglut.dll next to the executable</Message>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_consts.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\dog_platform.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\gait_generator.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_group.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_calibration.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_kinematics.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\leg_transmission.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_config.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\simple_jump.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\slow_squat.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\straight_legs.h" />
-    <ClInclude Include="..\..\PhysRigidBody\src\robots\terrain_estimator.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\dog_consts.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\dog_platform.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\gait_generator.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\legs_group.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\legs_joint_ramp.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\leg_calibration.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\leg_kinematics.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\leg_transmission.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\platform\leg_actuators_sim.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\platform\motor_joint_controller.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\platform\robot_dog_sim.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\rl\robot_dog_env.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\robot_dog.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\robot_dog_config.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\robot_dog_leg.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\simple_jump.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\slow_squat.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\straight_legs.h" />
+    <ClInclude Include="..\RoboDog_Sim\src\robots\terrain_estimator.h" />
     <ClInclude Include="src\cartpole_env.h" />
     <ClInclude Include="src\cartpole_rl_env.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\dog_consts.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_slope.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\gait_generator_touchdown.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\legs_joint_ramp.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_calibration.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\leg_kinematics.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\dog_platform_pc.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\leg_actuators_sim.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\motor_joint_controller.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\platform\robot_dog_sim.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\rl\robot_dog_env.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_config.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\robot_dog_leg_goalpoints.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\simple_jump.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\slow_squat.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\straight_legs.cpp" />
-    <ClCompile Include="..\..\PhysRigidBody\src\robots\terrain_estimator.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\dog_consts.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\gait_generator.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\gait_generator_slope.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\gait_generator_touchdown.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\legs_joint_ramp.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\leg_calibration.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\leg_kinematics.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\dog_platform_pc.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\leg_actuators_sim.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\motor_joint_controller.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\platform\robot_dog_sim.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\rl\robot_dog_env.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog_config.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog_leg.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\robot_dog_leg_goalpoints.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\simple_jump.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\slow_squat.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\straight_legs.cpp" />
+    <ClCompile Include="..\RoboDog_Sim\src\robots\terrain_estimator.cpp" />
     <ClCompile Include="src\dog_visual.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ZygoCore\ZygoCore.vcxproj">
+      <Project>{9abe92d3-f7ed-4740-a801-26c17500a5a6}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\ZygoGL\ZygoGL.vcxproj">
+      <Project>{6530c136-e341-49e5-9851-829668dc0261}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
